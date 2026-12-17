@@ -2783,9 +2783,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cc2abe0455a6ad4798b688733ecd68f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemsSpawnManager
-  items: []
-  minItemsPerLine: 2
-  maxItemsPerLine: 5
+  items:
+  - prefab: {fileID: 4695671517672454787, guid: 8cccc9e6e7861d544b1c1392ba92bc9c, type: 3}
+    weight: 1
+  - prefab: {fileID: 7397635700742064404, guid: d84a82ca0a34aa54b80574dda18db3b6, type: 3}
+    weight: 1
+  - prefab: {fileID: 7003321519247870067, guid: 3e0ff78be19e37e499166e4a7f320419, type: 3}
+    weight: 1
+  minItemsPerLine: 1
+  maxItemsPerLine: 4
   spawnedParent: {fileID: 0}
 --- !u!4 &870201996
 Transform:
@@ -6380,6 +6386,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -3266483605228634030, guid: ed0e91a77b2457f498f3f1da5929ccf1, type: 3}
+      propertyPath: edgePadding
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7394236369387592365, guid: ed0e91a77b2457f498f3f1da5929ccf1, type: 3}
       propertyPath: m_Name
       value: Stand

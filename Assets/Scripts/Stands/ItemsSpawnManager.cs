@@ -44,7 +44,7 @@ public class ItemsSpawnManager : MonoBehaviour
             foreach (Transform zone in stand.SpawnZones)
             {
                 if (zone == null) continue;
-                PopulateZone(zone, stand);
+                PopulateZone(zone);
             }
         }
     }
@@ -64,34 +64,49 @@ public class ItemsSpawnManager : MonoBehaviour
         _spawnedItems.Clear();
     }
 
-    private void PopulateZone(Transform zone, StandSpawnZones stand)
+    private void PopulateZone(Transform zone)
     {
-        int minCount = Mathf.Max(0, minItemsPerLine);
-        int maxCount = Mathf.Max(minCount, maxItemsPerLine);
-        int count = Random.Range(minCount, maxCount + 1);
+        int count = Random.Range(minItemsPerLine, maxItemsPerLine + 1);
 
-        if (count == 0) return;
+        float halfLength = (zone.lossyScale.z * 0.5f) - 0.75f;
 
-        Vector3 worldScale = zone.lossyScale;
-        float zoneWidth = Mathf.Abs(worldScale.x);
-        float zoneDepth = Mathf.Abs(worldScale.z);
-
-        float halfWidth = Mathf.Max(0.02f, zoneWidth * 0.5f - stand.EdgePadding);
-        float halfDepth = Mathf.Max(0.02f, zoneDepth * 0.5f - stand.EdgePadding);
+        List<Vector3> placedPositions = new List<Vector3>();
 
         for (int i = 0; i < count; i++)
         {
             SpawnableItem chosen = PickWeightedItem();
-            if (chosen == null || chosen.prefab == null) continue;
 
-            float t = (count == 1) ? 0.5f : (float)i / (count - 1);
-            float x = Mathf.Lerp(-halfWidth, halfWidth, t);
-            float z = Random.Range(-halfDepth, halfDepth);
+            Vector3 worldPos = Vector3.zero;
+            bool validPos = false;
 
-            float localX = (zoneWidth > 0.0001f) ? x / zoneWidth : 0f;
-            float localZ = (zoneDepth > 0.0001f) ? z / zoneDepth : 0f;
+            for (int attempt = 0; attempt < 10; attempt++)
+            {
+                float z = Random.Range(-halfLength, halfLength);
 
-            Vector3 worldPos = zone.TransformPoint(new Vector3(localX, 0f, localZ));
+                Vector3 localPos = new Vector3(0f, 0f, z / zone.lossyScale.z);
+                worldPos = zone.TransformPoint(localPos);
+
+                bool overlaps = false;
+                for (int j = 0; j < placedPositions.Count; j++)
+                {
+                    if (Vector3.Distance(worldPos, placedPositions[j]) < 0.5f)
+                    {
+                        overlaps = true;
+                        break;
+                    }
+                }
+
+                if (!overlaps)
+                {
+                    validPos = true;
+                    break;
+                }
+            }
+
+            if (!validPos) continue;
+
+            placedPositions.Add(worldPos);
+
             GameObject instance = Instantiate(chosen.prefab, worldPos, zone.rotation, spawnedParent);
             SnapBottomToHeight(instance, zone.position.y);
             _spawnedItems.Add(instance);

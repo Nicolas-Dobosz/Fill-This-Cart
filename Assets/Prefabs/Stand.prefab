@@ -525,7 +525,7 @@ MonoBehaviour:
   - {fileID: 6674318569692096414}
   - {fileID: 5250602582556541239}
   - {fileID: 8977968293933758168}
-  edgePadding: 0.5
+  edgePadding: 2
 --- !u!1 &8135366808706811792
 GameObject:
   m_ObjectHideFlags: 0
