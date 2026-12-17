@@ -5822,7 +5822,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 207480fcdf53f194d8578d0f8f7f7bc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawnManager
-  caddie: {fileID: 7296396618056695631, guid: 8f8e752763afb8c4d950cf569a49c30d, type: 3}
+  caddie: {fileID: 2961386203123406072, guid: 539b3e7074e40ea4190a0534a5b660f2, type: 3}
   spawnPoint1: {fileID: 1023471688}
   spawnPoint2: {fileID: 1599914983}
 --- !u!1 &1485729365
